@@ -24,6 +24,13 @@ export function addToCart(product) {
     // TODO: 2. Si ya estaba, sumarle 1 a su quantity
     // TODO: 3. Si no, agregar una copia con cantidad 1: cart.push({ ...product, quantity: 1 })
     // TODO: 4. Llamar a saveCart()
+    const productoCarrito = cart.find(i => i.id === product.id);
+    if (productoCarrito) {
+        productoCarrito.quantity += 1;
+    } else {
+        cart.push({ ...product, quantity: 1 });
+    }
+    saveCart();
 }
 
 /** Guarda el carrito en localStorage. Se llama después de cada cambio. */
@@ -40,12 +47,19 @@ export function removeFromCart(productId) {
     // TODO: 1. Buscar su posición con cart.findIndex(...)
     // TODO: 2. Si se encontró (index !== -1), quitarlo con cart.splice(index, 1)
     // TODO: 3. Llamar a saveCart()
+    const pos = cart.findIndex(i => i.id === productId);
+    if (pos !== -1) {
+        cart.splice(pos, 1);
+    }
+    saveCart();
 }
 
 /** Vacía el carrito (después de comprar). */
 export function clearCart() {
     // TODO: 1. Vaciar el MISMO arreglo con cart.length = 0
     // TODO: 2. Llamar a saveCart()
+    cart.length = 0;
+    saveCart();
 }
 
 /**
@@ -55,6 +69,7 @@ export function clearCart() {
  */
 export function getCartTotal() {
     // TODO: Retornar cart.reduce(...) sumando item.price * item.quantity, y aplicarle .toFixed(2)
+    return cart.reduce((totalAcumulado, item) => totalAcumulado + item.price * item.quantity, 0).toFixed(2);
 }
 
 /**
@@ -64,4 +79,5 @@ export function getCartTotal() {
  */
 export function getCartUnitCount() {
     // TODO: Retornar cart.reduce(...) sumando item.quantity
+    return cart.reduce((piezasAcumuladas, item) => piezasAcumuladas + item.quantity, 0);
 }
