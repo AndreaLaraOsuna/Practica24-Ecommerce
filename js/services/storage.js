@@ -25,6 +25,8 @@ export class CarritoStorage {
     setCarrito(carrito) {
         // TODO: 1. Convertir el carrito a texto con JSON.stringify
         // TODO: 2. Guardarlo con localStorage.setItem(this.key, btoa(...))
+        const texto = JSON.stringify(carrito);
+        localStorage.setItem(this.key, btoa(texto));
     }
 
     /**
@@ -36,6 +38,11 @@ export class CarritoStorage {
         // TODO: 1. Leer el valor con localStorage.getItem(this.key)
         // TODO: 2. Si no hay nada (null), retornar []
         // TODO: 3. Decodificarlo con atob(...) y retornar JSON.parse(...)
+        const carrito = localStorage.getItem(this.key);
+        if (carrito === null) {
+            return [];
+        }
+        return JSON.parse(atob(carrito));
     }
 }
 
