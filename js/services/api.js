@@ -23,6 +23,23 @@ export async function obtenerProductos() {
     // TODO: 3. Convertir la respuesta con await response.json()
     // TODO: 4. Retornar data.products (el arreglo viene DENTRO de products)
     // TODO: 5. En el catch, hacer console.error y retornar []
+   try{
+    const response = await fetch(`${API_URL}/products/category/beauty`);
+
+       if(!response.ok){
+       return [];
+       }
+
+       const data = await response.json();
+
+       return data.products;
+
+       }catch(error){
+            console.error("no se pudieron obtener los productos");
+            return [];
+
+       }
+
 }
 
 /**
@@ -40,4 +57,20 @@ export async function sendCheckout(cartData) {
     // TODO: 2. Si !response.ok, lanzar un Error:
     //          throw new Error('Ocurrió un error al procesar la compra en el servidor.')
     // TODO: 3. Retornar response.json()
+
+
+    const response = await fetch(`${API_URL}/carts/add`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            userId: 1,
+            products: cartData.map(({ id, quantity }) => ({ id, quantity }))
+        })
+    });
+
+    if (!response.ok) {
+        throw new Error('Ocurrió un error al procesar la compra en el servidor.');
+    }
+
+    return response.json();
 }
